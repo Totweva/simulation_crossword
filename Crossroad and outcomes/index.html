@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>CROSSROADS — The Life You Choose</title>
+<meta name="description" content="An interactive African cinematic life simulation. One life. Countless decisions. Different destinies. Created by Kenneth Ojimba." />
+<meta name="theme-color" content="#0a0806" />
+<meta property="og:title" content="CROSSROADS — The Life You Choose" />
+<meta property="og:description" content="An interactive African cinematic life simulation. Created by Kenneth Ojimba." />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0806'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-weight='400' fill='%23e8b86d' font-style='italic'%3ECR%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     AUDIO ACTIVATION GATE (browser requirement)
+     ═══════════════════════════════════════════════════════════ -->
+<div class="start-gate" id="startGate">
+  <div class="start-inner">
+    <div class="start-mark" aria-hidden="true">
+      <svg viewBox="0 0 80 80" width="80" height="80">
+        <circle cx="40" cy="40" r="36" fill="none" stroke="rgba(232,184,109,0.4)" stroke-width="1"/>
+        <path d="M28 22 V58 M28 22 L56 40 L28 58" stroke="#e8b86d" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="58" cy="40" r="6" fill="none" stroke="#e8b86d" stroke-width="2.5"/>
+      </svg>
+    </div>
+    <h1 class="start-title">CROSSROADS</h1>
+    <p class="start-subtitle">THE LIFE YOU CHOOSE</p>
+    <p class="start-credit">Created by Kenneth Ojimba</p>
+    <button class="start-btn" id="startBtn">Begin Experience</button>
+    <p class="start-note">Headphones recommended · Best viewed fullscreen</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CINEMATIC INTRO SEQUENCE
+     ═══════════════════════════════════════════════════════════ -->
+<div class="intro" id="intro" aria-hidden="true">
+  <canvas id="introCanvas" class="intro-canvas"></canvas>
+  <div class="intro-vignette"></div>
+  <div class="intro-content">
+    <div class="intro-lines" id="introLines"></div>
+    <button class="intro-skip" id="introSkip">Skip Introduction →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MAIN MENU
+     ═══════════════════════════════════════════════════════════ -->
+<div class="screen main-menu" id="mainMenu" aria-hidden="true">
+  <canvas id="menuCanvas" class="menu-canvas"></canvas>
+  <div class="menu-vignette"></div>
+  <div class="menu-content">
+    <header class="menu-head">
+      <div class="menu-logo">
+        <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+          <path d="M10 8 V32 M10 8 L28 20 L10 32" stroke="#e8b86d" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="28" cy="20" r="4.5" fill="none" stroke="#e8b86d" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="menu-title-block">
+        <h1 class="menu-title">CROSSROADS</h1>
+        <p class="menu-tagline">One life. Countless decisions. Different destinies.</p>
+      </div>
+    </header>
+
+    <nav class="menu-nav" aria-label="Main menu">
+      <button class="menu-item" data-action="new">
+        <span class="menu-item-label">Begin a New Life</span>
+        <span class="menu-item-hint">Choose a character and start from birth</span>
+      </button>
+      <button class="menu-item" data-action="continue" id="continueBtn" disabled>
+        <span class="menu-item-label">Continue Journey</span>
+        <span class="menu-item-hint" id="continueHint">No saved journey found</span>
+      </button>
+      <button class="menu-item" data-action="about">
+        <span class="menu-item-label">About Crossroads</span>
+        <span class="menu-item-hint">The philosophy behind the game</span>
+      </button>
+      <button class="menu-item" data-action="credits">
+        <span class="menu-item-label">Credits</span>
+        <span class="menu-item-hint">Created by Kenneth Ojimba</span>
+      </button>
+    </nav>
+
+    <footer class="menu-footer">
+      <p>Phase 2 · Playable Vertical Slice</p>
+      <p class="menu-warn">This is a demonstration build — one character, four chapters, two endings</p>
+    </footer>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CHARACTER SELECTION
+     ═══════════════════════════════════════════════════════════ -->
+<div class="screen char-select" id="charSelect" aria-hidden="true">
+  <div class="char-select-head">
+    <button class="back-btn" data-back="mainMenu">← Menu</button>
+    <h2>Choose Your Life</h2>
+    <p>Four lives. Each with its own beginning.</p>
+  </div>
+  <div class="char-grid">
+    <article class="char-card" data-char="chinedu">
+      <div class="char-portrait" data-portrait="chinedu"></div>
+      <div class="char-info">
+        <h3>Chinedu Okafor</h3>
+        <p class="char-role">The Golden Child</p>
+        <p class="char-loc">Enugu</p>
+        <p class="char-bio">Born into comfort. Raised with expectation. Now must decide what the advantages were really for.</p>
+        <ul class="char-traits">
+          <li>+ High Knowledge</li>
+          <li>+ Charismatic</li>
+          <li>− Low Discipline</li>
+        </ul>
+      </div>
+    </article>
+    <article class="char-card locked" data-char="ibrahim">
+      <div class="char-portrait locked-portrait">
+        <span>Coming in Phase 3</span>
+      </div>
+      <div class="char-info">
+        <h3>Ibrahim Bello</h3>
+        <p class="char-role">The Dreamer</p>
+        <p class="char-loc">Kaduna</p>
+        <p class="char-bio">Limited resources. Unshakeable will. A family depending on him.</p>
+      </div>
+    </article>
+    <article class="char-card locked" data-char="amara">
+      <div class="char-portrait locked-portrait">
+        <span>Coming in Phase 3</span>
+      </div>
+      <div class="char-info">
+        <h3>Amara Adebayo</h3>
+        <p class="char-role">The Creative Soul</p>
+        <p class="char-loc">Ibadan</p>
+        <p class="char-bio">Art in her blood. Expectations around her neck. A choice between both.</p>
+      </div>
+    </article>
+    <article class="char-card locked" data-char="tari">
+      <div class="char-portrait locked-portrait">
+        <span>Coming in Phase 3</span>
+      </div>
+      <div class="char-info">
+        <h3>Tari Briggs</h3>
+        <p class="char-role">The Survivor</p>
+        <p class="char-loc">Port Harcourt</p>
+        <p class="char-bio">Learned early that stability must be built. Never learned who to trust.</p>
+      </div>
+    </article>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     GAME SCREEN
+     ═══════════════════════════════════════════════════════════ -->
+<div class="screen game" id="gameScreen" aria-hidden="true">
+  <canvas id="gameCanvas" class="game-canvas"></canvas>
+
+  <!-- HUD -->
+  <div class="hud" id="hud">
+    <div class="hud-left">
+      <button class="hud-btn" id="menuBtn" aria-label="Pause menu">☰</button>
+      <div class="hud-char">
+        <span class="hud-name" id="hudName">Chinedu</span>
+        <span class="hud-detail"><span id="hudAge">0</span> yrs · <span id="hudLoc">Enugu</span></span>
+      </div>
+    </div>
+    <div class="hud-chapter">
+      <span class="hud-chapter-num" id="hudChapterNum">01</span>
+      <span class="hud-chapter-title" id="hudChapterTitle">The Beginning</span>
+    </div>
+    <div class="hud-right">
+      <div class="hud-stat" title="Money">
+        <span class="hud-stat-icon">₦</span>
+        <span id="hudMoney">0</span>
+      </div>
+      <button class="hud-btn" id="statsBtn" aria-label="View stats">◇</button>
+    </div>
+  </div>
+
+  <!-- Scene -->
+  <div class="scene" id="scene">
+    <div class="scene-bg" id="sceneBg"></div>
+    <div class="scene-vignette"></div>
+    <div class="scene-portrait" id="scenePortrait"></div>
+  </div>
+
+  <!-- Narrative box -->
+  <div class="narrative" id="narrative">
+    <div class="narrative-body">
+      <p class="narrative-text" id="narrativeText"></p>
+    </div>
+    <button class="narrative-next" id="narrativeNext" aria-label="Continue">Continue ▸</button>
+  </div>
+
+  <!-- Choices -->
+  <div class="choices" id="choices" aria-label="Your decisions"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     STATS PANEL
+     ═══════════════════════════════════════════════════════════ -->
+<div class="panel stats-panel" id="statsPanel" aria-hidden="true">
+  <div class="panel-head">
+    <h2>Life Statistics</h2>
+    <button class="panel-close" id="statsClose">✕</button>
+  </div>
+  <div class="panel-body">
+    <div class="stats-grid" id="statsGrid"></div>
+    <div class="stats-finance">
+      <h3>Finance</h3>
+      <div class="finance-row"><span>Income</span><span id="finIncome">₦0</span></div>
+      <div class="finance-row"><span>Savings</span><span id="finSavings">₦0</span></div>
+      <div class="finance-row"><span>Debt</span><span id="finDebt">₦0</span></div>
+    </div>
+    <p class="stats-note">Some consequences are hidden. They surface through dialogue, behaviour, and time.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PAUSE MENU
+     ═══════════════════════════════════════════════════════════ -->
+<div class="panel pause-panel" id="pausePanel" aria-hidden="true">
+  <div class="panel-head">
+    <h2>Paused</h2>
+    <button class="panel-close" id="pauseClose">✕</button>
+  </div>
+  <div class="panel-body pause-body">
+    <button class="pause-item" id="saveBtn">Save Progress</button>
+    <button class="pause-item" id="quitBtn">Quit to Menu</button>
+    <div class="pause-note">Progress auto-saves after every decision.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     ENDING SCREEN
+     ═══════════════════════════════════════════════════════════ -->
+<div class="screen ending-screen" id="endingScreen" aria-hidden="true">
+  <div class="ending-inner">
+    <p class="ending-eyebrow">— A Life Complete —</p>
+    <h1 class="ending-title" id="endingTitle"></h1>
+    <p class="ending-subtitle" id="endingSubtitle"></p>
+    <div class="ending-content">
+      <div class="ending-section">
+        <h3>The Life You Lived</h3>
+        <p id="endingSummary"></p>
+      </div>
+      <div class="ending-section">
+        <h3>Final Statistics</h3>
+        <div class="ending-stats" id="endingStats"></div>
+      </div>
+      <div class="ending-section">
+        <h3>Missed Opportunities</h3>
+        <p id="endingMissed"></p>
+      </div>
+    </div>
+    <div class="ending-question">
+      <p>If you could begin again, what would you do differently?</p>
+    </div>
+    <div class="ending-actions">
+      <button class="ending-btn primary" id="endingRestart">Begin a New Life</button>
+      <button class="ending-btn" id="endingMenu">Return to Menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     INFO MODALS (About, Credits)
+     ═══════════════════════════════════════════════════════════ -->
+<div class="modal" id="infoModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-body">
+    <button class="modal-close" data-close>✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
